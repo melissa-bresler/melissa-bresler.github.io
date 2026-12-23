@@ -1,3 +1,6 @@
+import { useRef, useState } from "react";
+import type { Swiper } from "swiper";
+import MediaViewer from "./MediaViewer";
 import type { GameConfig } from "../../../config/games";
 import type { GameDTO } from "../../../types/Game";
 import ImageSwiper from "./ImageSwiper";
@@ -8,6 +11,22 @@ interface Props {
 }
 
 export default function GameMedia({ media, game }: Props) {
+  const swiper = useRef<Swiper | null>(null);
+  const [index, setIndex] = useState<number | null>(null);
+
+  function openViewer() {
+    swiper.current?.autoplay.stop();
+    setIndex(swiper.current?.realIndex ?? 0);
+  }
+
+  function closeViewer() {
+    if (swiper.current && index !== null) {
+      swiper.current.slideToLoop(index, 0);
+      swiper.current.autoplay.start();
+    }
+    setIndex(null);
+  }
+
   const caption =
     "Preview" in media
       ? "Development preview"
@@ -26,12 +45,18 @@ export default function GameMedia({ media, game }: Props) {
           className={
             media.portrait
               ? "relative h-[clamp(22rem,58dvh,32rem)] bg-background-dark lg:h-auto lg:min-h-72"
-              : "relative aspect-video min-h-64 bg-background-dark lg:aspect-auto lg:min-h-72"
+              : "relative aspect-video min-h-64 w-full max-w-full bg-background-dark lg:aspect-auto lg:min-h-72"
           }
         >
           <div className="absolute inset-0">
             {media.images?.length ? (
-              <ImageSwiper images={media.images} title={game.title} />
+              <ImageSwiper
+                onSwiper={(instance) => {
+                  swiper.current = instance;
+                }}
+                images={media.images}
+                title={game.title}
+              />
             ) : (
               <img
                 src={media.artwork}
@@ -42,8 +67,29 @@ export default function GameMedia({ media, game }: Props) {
           </div>
         </div>
       )}
-      <figcaption className="px-5 py-3 text-sm text-gray-300">
-        {caption}
+      <figcaption className="flex items-center justify-between gap-2 px-5 text-sm text-gray-300">
+        <span className="py-3">{caption}</span>
+        {"artwork" in media && (
+          <>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={openViewer}
+              className="min-h-11 cursor-pointer border-0 bg-transparent p-0 text-sm text-gray-300 hover:text-arcade-yellow"
+            >
+              <span aria-hidden="true">↗ </span>Full screen
+            </button>
+            {index !== null && (
+              <MediaViewer
+                title={game.title}
+                images={media.images?.length ? media.images : [media.artwork]}
+                index={index}
+                onChange={setIndex}
+                onClose={closeViewer}
+              />
+            )}
+          </>
+        )}
       </figcaption>
     </figure>
   );
