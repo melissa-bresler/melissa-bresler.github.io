@@ -6,8 +6,7 @@ import classNames from "clsx";
 import ImageSwiper from "./ImageSwiper";
 import { useDarkMode } from "../../../hooks/useDarkMode";
 import { useGetGameBySlugQuery } from "../../../api/gameQueries";
-import { useState, useEffect } from "react";
-import { GameDTO } from "../../../types/Game";
+import { useEffect } from "react";
 import Spinner from "../../Spinner";
 import ErrorPage from "../../ErrorPage";
 
@@ -22,23 +21,25 @@ const GameBreakdown: React.FC<{
 }> = ({ isMobile, logos, gameArt, GameComponent, name, setGameId, images }) => {
   const isDarkMode = useDarkMode();
 
-  const getGameQuery = useGetGameBySlugQuery(name);
-
-  const [gameData, setGameData] = useState<GameDTO | undefined>();
+  const {
+    data: gameData,
+    isLoading,
+    isError,
+    error,
+  } = useGetGameBySlugQuery(name);
 
   useEffect(() => {
-    if (getGameQuery.data) {
-      setGameData(getGameQuery.data);
-      setGameId(getGameQuery.data.id);
+    if (gameData) {
+      setGameId(gameData.id);
     }
-  }, [getGameQuery.data]);
+  }, [gameData, setGameId]);
 
-  if (getGameQuery.isLoading) {
+  if (isLoading) {
     return <Spinner />;
   }
 
-  if (getGameQuery.isError || gameData == undefined) {
-    return <ErrorPage error={getGameQuery.error} />;
+  if (isError || !gameData) {
+    return <ErrorPage error={error} />;
   }
 
   const displayDate = moment(gameData.createdAt).format("DD-MM-YYYY");
