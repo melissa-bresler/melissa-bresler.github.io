@@ -105,9 +105,6 @@ const About: React.FC = () => {
       ${diagonalColor} 90%
     )`,
           transition: "background 0.3s ease",
-          height: "90vh",
-          position: "absolute",
-          bottom: 0,
         }}
       >
         <Box
@@ -199,10 +196,7 @@ const About: React.FC = () => {
       {/* Used https://picsvg.com to get svg file from img */}
       {/* Used https://yqnn.github.io/svg-path-editor/ for the svg path edit */}
       <div className={styles.pacman}>
-        <PacmanEasterEgg
-          onPacmanClick={toggleDarkMode}
-          isMobile={isMobile}
-        />
+        <PacmanEasterEgg onPacmanClick={toggleDarkMode} isMobile={isMobile} />
       </div>
     </div>
   );
