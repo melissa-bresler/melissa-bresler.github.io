@@ -17,7 +17,7 @@ const technologyLogos = { "C#": csharp, Unity: unity, Swift: swift };
 
 const GameBreakdown: React.FC<{
   isMobile: boolean;
-  technologies: (keyof typeof technologyLogos)[];
+  technologies: readonly (keyof typeof technologyLogos)[];
   GameComponent?: React.FC;
   gameArt: { src: string; alt: string };
   images?: string[];

@@ -11,11 +11,20 @@ function statusStyles(status: string) {
   }
 }
 
-export default function StatusBadge({ status }: { status: string }) {
+export default function StatusBadge({
+  status,
+  compact = false,
+}: {
+  status: string;
+  compact?: boolean;
+}) {
   return (
     <span
       className={clsx(
-        "inline-flex items-center gap-1 rounded border border-solid px-2.5 py-1 text-[11px] leading-4 font-semibold uppercase text-text-primary dark:text-white",
+        "inline-flex items-center gap-1 rounded border border-solid text-[11px] leading-4",
+        compact
+          ? "px-2 py-0.5 font-normal text-white"
+          : "px-2.5 py-1 font-semibold uppercase text-text-primary dark:text-white",
         statusStyles(status),
       )}
     >

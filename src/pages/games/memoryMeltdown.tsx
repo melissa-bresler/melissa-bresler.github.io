@@ -1,3 +1,4 @@
+import { gameTechnologies } from "../../config/gameTechnologies";
 import React, { useState } from "react";
 import { Container } from "@mui/material";
 import GameBreakdown from "../../components/pages/games/GameBreakdown";
@@ -19,7 +20,7 @@ const MemoryMeltdown: React.FC = () => {
       <Container sx={{ marginTop: 4 }}>
         <GameBreakdown
           isMobile={isMobile}
-          technologies={["Swift"]}
+          technologies={gameTechnologies[name]}
           gameArt={{
             src: gameScreenshot,
             alt: "Memory Meltdown",

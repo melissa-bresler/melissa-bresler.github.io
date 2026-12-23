@@ -1,3 +1,4 @@
+import { gameTechnologies } from "../../config/gameTechnologies";
 import React, { useState } from "react";
 import { Container } from "@mui/material";
 import GameBreakdown from "../../components/pages/games/GameBreakdown";
@@ -27,7 +28,7 @@ const KaaxsDawn: React.FC = () => {
       <Container sx={{ marginTop: 4 }}>
         <GameBreakdown
           isMobile={isMobile}
-          technologies={["Unity", "C#"]}
+          technologies={gameTechnologies[name]}
           gameArt={{
             src: gameScreenshot,
             alt: "Kaax's Dawn",
