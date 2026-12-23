@@ -12,7 +12,7 @@ const mockedUseGetGameBySlugQuery = vi.mocked(useGetGameBySlugQuery, {
   partial: true,
 });
 
-describe("blog section component", () => {
+describe("game breakdown component", () => {
   test("renders component succesfully", () => {
     mockedUseGetGameBySlugQuery.mockReturnValue({
       data: TestGameDTO1,
@@ -24,7 +24,7 @@ describe("blog section component", () => {
     render(
       <GameBreakdown
         isMobile={false}
-        logos={[]}
+        technologies={["Unity", "C#"]}
         gameArt={{
           src: "srcString",
           alt: "altString",
@@ -34,6 +34,8 @@ describe("blog section component", () => {
       />,
     );
 
+    expect(screen.getByText("Unity")).toBeInTheDocument();
+    expect(screen.getByText("C#")).toBeInTheDocument();
     expect(screen.getByText(TestGameDTO1.title)).toBeInTheDocument();
     expect(
       screen.getByText(TestGameDTO1.platforms.join(" | ")),
@@ -56,7 +58,7 @@ describe("blog section component", () => {
     render(
       <GameBreakdown
         isMobile={false}
-        logos={[]}
+        technologies={[]}
         gameArt={{
           src: "srcString",
           alt: "altString",
@@ -80,7 +82,7 @@ describe("blog section component", () => {
     render(
       <GameBreakdown
         isMobile={false}
-        logos={[]}
+        technologies={[]}
         gameArt={{
           src: "srcString",
           alt: "altString",
