@@ -27,9 +27,7 @@ body.dark-mode .invert-on-dark {
   --white: #fff;
 }
 
-button,
-button.custom-button,
-a.custom-button {
+button:where(:not(.arcade-button)) {
   pointer-events: auto;
   padding: 0.5rem 2rem;
   font-size: 1rem;
@@ -41,18 +39,4 @@ a.custom-button {
   border-radius: 4px;
   text-transform: none;
   transition: background-color 0.2s ease;
-
-  /* <button className="custom-button pink">Click Me</button>
-  <a className="custom-button pink">Link</a> */
-
-  button.pink,
-  button.custom-button.pink,
-  a.custom-button.pink {
-    background-color: var(--pink);
-  }
-}
-
-button.custom-button:hover,
-a.custom-button:hover {
-  background-color: var(--darkeryellow);
 }
