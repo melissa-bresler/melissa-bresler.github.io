@@ -1,6 +1,10 @@
 .homeContainer {
   position: relative;
-  height: 91vh;
-  overflow: hidden;
+  min-height: 91dvh;
   display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding-top: 150px;
+  box-sizing: border-box;
+  overflow-x: clip;
 }

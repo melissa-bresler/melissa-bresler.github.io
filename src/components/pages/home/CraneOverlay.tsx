@@ -1,9 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "../../../styles/CraneOverlay.module.css";
-import { useIsMobile } from "../../../hooks/useIsMobile";
 
 const CraneOverlay: React.FC = () => {
-  const isMobile = useIsMobile();
   const [xPosition, setXPosition] = useState(0);
   const [clawFrame, setClawFrame] = useState(0);
   const [isDropping, setIsDropping] = useState(false);
@@ -28,14 +26,14 @@ const CraneOverlay: React.FC = () => {
     animationFrameId.current = requestAnimationFrame(move);
   };
 
-  const handleMouseDown = (direction: "left" | "right") => {
+  const startMoving = (direction: "left" | "right") => {
     if (isAnimating) return;
 
     moveDirection.current = direction;
     if (!animationFrameId.current) move();
   };
 
-  const handleMouseUp = () => {
+  const stopMoving = () => {
     if (isResetting) return;
     moveDirection.current = null;
     if (animationFrameId.current) {
@@ -47,7 +45,7 @@ const CraneOverlay: React.FC = () => {
   const handleDrop = () => {
     if (isAnimating) return;
 
-    handleMouseUp();
+    stopMoving();
     setIsDropping(true);
 
     const frames = [0, 1, 2, 3, 0]; // open → closing → closed → opening → open
@@ -68,7 +66,7 @@ const CraneOverlay: React.FC = () => {
   const handleReset = () => {
     if (isAnimating || xPosition === 0) return;
 
-    handleMouseUp();
+    stopMoving();
     setIsResetting(true);
 
     let position = xPosition;
@@ -96,6 +94,14 @@ const CraneOverlay: React.FC = () => {
     };
   }, []);
 
+  const buttonStyles = `
+  min-h-11 min-w-11
+  px-3! py-2!
+  sm:px-5! md:px-8!
+  whitespace-nowrap select-none
+  disabled:opacity-50 disabled:cursor-not-allowed
+`;
+
   return (
     <div className={styles.craneContainer}>
       <div
@@ -112,42 +118,49 @@ const CraneOverlay: React.FC = () => {
         />
       </div>
 
-      {!isMobile && (
-        <div className={styles.controls}>
-          <button
-            disabled={isAnimating}
-            className="disabled:opacity-50 disabled:cursor-not-allowed"
-            onMouseDown={() => handleMouseDown("left")}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
-          >
-            ←
-          </button>
-          <button
-            onClick={handleDrop}
-            disabled={isAnimating}
-            className="disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            Drop
-          </button>
-          <button
-            disabled={isAnimating}
-            className="disabled:opacity-50 disabled:cursor-not-allowed"
-            onMouseDown={() => handleMouseDown("right")}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
-          >
-            →
-          </button>
-          <button
-            onClick={handleReset}
-            disabled={isAnimating}
-            className="disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            Reset
-          </button>
-        </div>
-      )}
+      <div
+        className="flex items-center justify-center
+  gap-2 py-6 sm:gap-3 sm:py-8 md:gap-4"
+      >
+        <button
+          disabled={isAnimating}
+          className={`${buttonStyles} touch-none`}
+          onPointerDown={(event) => {
+            if (!event.isPrimary || event.button !== 0) return;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            startMoving("left");
+          }}
+          onLostPointerCapture={stopMoving}
+        >
+          ←
+        </button>
+        <button
+          onClick={handleDrop}
+          disabled={isAnimating}
+          className={buttonStyles}
+        >
+          Drop
+        </button>
+        <button
+          disabled={isAnimating}
+          className={`${buttonStyles} touch-none`}
+          onPointerDown={(event) => {
+            if (!event.isPrimary || event.button !== 0) return;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            startMoving("right");
+          }}
+          onLostPointerCapture={stopMoving}
+        >
+          →
+        </button>
+        <button
+          onClick={handleReset}
+          disabled={isAnimating}
+          className={buttonStyles}
+        >
+          Reset
+        </button>
+      </div>
     </div>
   );
 };

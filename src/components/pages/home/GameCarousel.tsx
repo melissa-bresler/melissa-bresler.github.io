@@ -44,7 +44,7 @@ const GameCarousel: React.FC<Props> = ({ games }) => {
         userSelect: "none",
         transition: "transform 0.3s ease",
         "&:hover": {
-          transform: "scale(1.05)",
+          transform: "scale(1.10)",
           zIndex: 1,
         },
       }}
@@ -56,6 +56,7 @@ const GameCarousel: React.FC<Props> = ({ games }) => {
   return (
     <>
       <Marquee
+        className="py-5"
         play={!isPaused}
         gradient={false}
         speed={30}
