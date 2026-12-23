@@ -27,7 +27,7 @@ export function usePacmanAnimation({
     let frame = 0;
     let frameElapsed = 0;
 
-    const speed = isMobile ? 300 : 100; // pixels per second
+    const speed = isMobile ? 300 : 90; // SVG units per second
 
     const animate = (timestamp: number) => {
       if (!pathRef.current || !pacmanRef.current) {
