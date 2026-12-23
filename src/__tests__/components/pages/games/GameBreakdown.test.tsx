@@ -2,12 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { TestGameDTO1 } from "../../../utils/apiConstants";
 import { ThemeProvider } from "../../../../theme/ThemeProvider";
 import GameBreakdown from "../../../../components/pages/games/GameBreakdown";
-import moment from "moment";
 
 test("renders the game details and fallback artwork for an empty slideshow", () => {
   render(
     <GameBreakdown
-      isMobile={false}
       gameData={TestGameDTO1}
       config={{
         slug: "testGame",
@@ -24,13 +22,35 @@ test("renders the game details and fallback artwork for an empty slideshow", () 
   );
   expect(screen.getByText("Unity")).toBeInTheDocument();
   expect(screen.getByText("C#")).toBeInTheDocument();
-  expect(screen.getByText(TestGameDTO1.title)).toBeInTheDocument();
   expect(
-    screen.getByText(TestGameDTO1.platforms.join(" | ")),
+    screen.getByRole("heading", { name: TestGameDTO1.title, level: 1 }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(TestGameDTO1.platforms.join(" · ")),
   ).toBeInTheDocument();
   expect(screen.getByText(TestGameDTO1.longDescription)).toBeInTheDocument();
   expect(screen.getByText(TestGameDTO1.status)).toBeInTheDocument();
-  expect(
-    screen.getByText(moment(TestGameDTO1.createdAt).format("DD-MM-YYYY")),
-  ).toBeInTheDocument();
+  expect(screen.getByText("February 2026")).toBeInTheDocument();
+});
+
+test("combines genre and platform and shows a UTC project month", () => {
+  render(
+    <GameBreakdown
+      gameData={{
+        ...TestGameDTO1,
+        platforms: ["PC"],
+        createdAt: new Date("2024-07-01T00:00:00Z"),
+      }}
+      config={{
+        slug: "example",
+        label: "Example",
+        genre: "3D adventure",
+        technologies: [],
+        media: { artwork: "art.png" },
+      }}
+    />,
+  );
+  expect(screen.getByText("3D adventure · PC")).toBeInTheDocument();
+  expect(screen.getByText("July 2024")).toHaveAttribute("datetime", "2024-07");
+  expect(screen.queryByText("Built with")).not.toBeInTheDocument();
 });

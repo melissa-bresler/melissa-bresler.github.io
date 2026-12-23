@@ -12,8 +12,11 @@ export type Technology = "Unity" | "C#" | "Swift";
 export interface GameConfig {
   slug: string;
   label: string;
+  genre?: string;
   technologies: readonly Technology[];
-  media: { artwork: string; images?: string[] } | { Preview: GameSlot };
+  media:
+    | { artwork: string; images?: string[]; portrait?: boolean }
+    | { Preview: GameSlot };
   showDevLog?: boolean;
   ExtraContent?: GameSlot;
 }
@@ -24,6 +27,7 @@ export const games: GameConfig[] = [
   {
     slug: "adventureExe",
     label: "Adventure.exe",
+    genre: "2D adventure",
     technologies: unityStack,
     media: { Preview: ConstructionWarning },
     showDevLog: true,
@@ -32,11 +36,16 @@ export const games: GameConfig[] = [
     slug: "memory-meltdown",
     label: "Memory Meltdown",
     technologies: ["Swift"],
-    media: { artwork: memoryArt, images: loadImagesFromFolder("mm") },
+    media: {
+      artwork: memoryArt,
+      portrait: true,
+      images: loadImagesFromFolder("mm"),
+    },
   },
   {
     slug: "kaaxs-dawn",
     label: "Kaax's Dawn",
+    genre: "3D adventure",
     technologies: unityStack,
     media: { artwork: kaaxArt, images: loadImagesFromFolder("kd") },
     showDevLog: true,
