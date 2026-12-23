@@ -1,0 +1,7 @@
+node_modules/
+dist/
+build/
+coverage/
+Backend.Api/
+Backend.Api.Test/
+package-lock.json
