@@ -1,5 +1,5 @@
 import StarIcon from "@mui/icons-material/Star";
-import { getTechnologies } from "../../../config/gameTechnologies";
+import { getTechnologies } from "../../../config/games";
 import type { Game, GameDTO } from "../../../types/Game";
 import CustomButton from "../../CustomButton";
 import StatusBadge from "../../StatusBadge";

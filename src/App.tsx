@@ -4,10 +4,8 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
 // import Contact from "./pages/Contact";
-import AdventureExe from "./pages/games/AdventureExe";
-import MemoryMeltdown from "./pages/games/memoryMeltdown";
-import KaaxsDawn from "./pages/games/KaaxsDawn";
-import Biosynth from "./pages/games/Biosynth";
+import GamePage from "./pages/GamePage";
+import { games } from "./config/games";
 
 const App: React.FC = () => {
   return (
@@ -18,10 +16,13 @@ const App: React.FC = () => {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           {/* <Route path="/contact" element={<Contact />} /> */}
-          <Route path="/adventureExe" element={<AdventureExe />} />{" "}
-          <Route path="/memory-meltdown" element={<MemoryMeltdown />} />{" "}
-          <Route path="/kaaxs-dawn" element={<KaaxsDawn />} />{" "}
-          <Route path="/biosynth" element={<Biosynth />} />{" "}
+          {games.map((config) => (
+            <Route
+              key={config.slug}
+              path={`/${config.slug}`}
+              element={<GamePage key={config.slug} config={config} />}
+            />
+          ))}
         </Routes>
       </Router>
     </ThemeProvider>

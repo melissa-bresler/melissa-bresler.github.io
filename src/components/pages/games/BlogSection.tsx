@@ -21,6 +21,7 @@ const BlogSection: React.FC<{
       <div style={{ margin: 50 }} />
       {entries.map((entry, i) => (
         <BlogEntry
+          key={entry.id}
           isMobile={isMobile}
           data={entry}
           switchSides={i % 2 !== 0}
