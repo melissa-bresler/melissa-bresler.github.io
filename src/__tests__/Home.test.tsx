@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import type Marquee from "react-fast-marquee";
 import { useGetGamesQuery } from "../api/gameQueries";
 import { TestGameDTOs } from "./utils/apiConstants";
 import Home from "../pages/Home";
@@ -8,8 +9,14 @@ vi.mock("../api/gameQueries", () => ({
 }));
 
 vi.mock("react-fast-marquee", () => ({
-  default: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
+  default: ({
+    children,
+    autoFill,
+    play,
+  }: React.ComponentProps<typeof Marquee>) => (
+    <div data-testid="carousel" data-fill={autoFill} data-playing={play}>
+      {children}
+    </div>
   ),
 }));
 
@@ -32,6 +39,20 @@ describe("home page", () => {
       expect(screen.getByText(game.title)).toBeInTheDocument();
       expect(screen.getByText(game.description)).toBeInTheDocument();
     });
+  });
+
+  test("fills the carousel and pauses and resumes on card hover", () => {
+    mockedUseGetGamesQuery.mockReturnValue({ data: TestGameDTOs });
+    render(<Home />);
+
+    const carousel = screen.getByTestId("carousel");
+    const card = screen.getByText(TestGameDTOs[0].title);
+    expect(carousel).toHaveAttribute("data-fill", "true");
+    expect(carousel).toHaveAttribute("data-playing", "true");
+    fireEvent.mouseEnter(card);
+    expect(carousel).toHaveAttribute("data-playing", "false");
+    fireEvent.mouseLeave(card);
+    expect(carousel).toHaveAttribute("data-playing", "true");
   });
 
   test("renders spinner when query is loading", () => {
