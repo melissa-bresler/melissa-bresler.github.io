@@ -9,6 +9,7 @@ export type BlogPostDTO = {
 };
 
 export interface BlogEntryData {
+  id: string;
   date: string | Date;
   blogText: string;
   image: string;
