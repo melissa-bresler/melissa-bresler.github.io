@@ -7,6 +7,9 @@ const CraneOverlay: React.FC = () => {
   const [xPosition, setXPosition] = useState(0);
   const [clawFrame, setClawFrame] = useState(0);
   const [isDropping, setIsDropping] = useState(false);
+  const [isResetting, setIsResetting] = useState(false);
+
+  const isAnimating = isDropping || isResetting;
 
   const moveDirection = useRef<null | "left" | "right">(null);
   const animationFrameId = useRef<number | null>(null);
@@ -26,11 +29,14 @@ const CraneOverlay: React.FC = () => {
   };
 
   const handleMouseDown = (direction: "left" | "right") => {
+    if (isAnimating) return;
+
     moveDirection.current = direction;
     if (!animationFrameId.current) move();
   };
 
   const handleMouseUp = () => {
+    if (isResetting) return;
     moveDirection.current = null;
     if (animationFrameId.current) {
       cancelAnimationFrame(animationFrameId.current);
@@ -39,7 +45,9 @@ const CraneOverlay: React.FC = () => {
   };
 
   const handleDrop = () => {
-    if (isDropping) return;
+    if (isAnimating) return;
+
+    handleMouseUp();
     setIsDropping(true);
 
     const frames = [0, 1, 2, 3, 0]; // open → closing → closed → opening → open
@@ -58,19 +66,26 @@ const CraneOverlay: React.FC = () => {
   };
 
   const handleReset = () => {
+    if (isAnimating || xPosition === 0) return;
+
+    handleMouseUp();
+    setIsResetting(true);
+
+    let position = xPosition;
+
     const animateBack = () => {
-      setXPosition((prev) => {
-        if (prev <= 0) {
-          cancelAnimationFrame(animationFrameId.current!);
-          animationFrameId.current = null;
-          return 0;
-        }
-        return prev - 5;
-      });
+      position = Math.max(position - 5, 0);
+      setXPosition(position);
+
+      if (position === 0) {
+        animationFrameId.current = null;
+        setIsResetting(false);
+        return;
+      }
+
       animationFrameId.current = requestAnimationFrame(animateBack);
     };
-    if (animationFrameId.current)
-      cancelAnimationFrame(animationFrameId.current);
+
     animationFrameId.current = requestAnimationFrame(animateBack);
   };
 
@@ -100,21 +115,37 @@ const CraneOverlay: React.FC = () => {
       {!isMobile && (
         <div className={styles.controls}>
           <button
+            disabled={isAnimating}
+            className="disabled:opacity-50 disabled:cursor-not-allowed"
             onMouseDown={() => handleMouseDown("left")}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
           >
             ←
           </button>
-          <button onClick={handleDrop}>Drop</button>
           <button
+            onClick={handleDrop}
+            disabled={isAnimating}
+            className="disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Drop
+          </button>
+          <button
+            disabled={isAnimating}
+            className="disabled:opacity-50 disabled:cursor-not-allowed"
             onMouseDown={() => handleMouseDown("right")}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
           >
             →
           </button>
-          <button onClick={handleReset}>Reset</button>
+          <button
+            onClick={handleReset}
+            disabled={isAnimating}
+            className="disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Reset
+          </button>
         </div>
       )}
     </div>
