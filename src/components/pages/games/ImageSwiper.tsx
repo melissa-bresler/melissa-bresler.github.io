@@ -1,3 +1,4 @@
+import type { Swiper as SwiperInstance } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, EffectFade, A11y } from "swiper/modules";
 import "swiper/css";
@@ -7,11 +8,17 @@ import "swiper/css/effect-fade";
 interface ImageSwiperProps {
   images: string[];
   title: string;
+  onSwiper?: (swiper: SwiperInstance) => void;
 }
 
-export default function ImageSwiper({ images, title }: ImageSwiperProps) {
+export default function ImageSwiper({
+  images,
+  title,
+  onSwiper,
+}: ImageSwiperProps) {
   return (
     <Swiper
+      onSwiper={onSwiper}
       modules={[Autoplay, Pagination, EffectFade, A11y]}
       effect="fade"
       autoplay={{ delay: 3000, disableOnInteraction: false }}
