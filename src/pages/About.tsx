@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
+import { useDarkMode } from "../hooks/useDarkMode";
 import { Typography, Box } from "@mui/material";
 import photo from "../assets/pages/about/about-me-photo.png";
 import machine from "../assets/pages/about/arcade-machine.png";
@@ -13,28 +14,12 @@ import { useIsMobile } from "../hooks/useIsMobile";
 
 const About: React.FC = () => {
   const isMobile = useIsMobile();
-  const [darkMode, setDarkMode] = useState(false);
+  const darkMode = useDarkMode();
   const [dialogOpen, setDialogOpen] = useState(false);
-
-  // Check initial theme on mount
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    const isDark =
-      storedTheme === "dark" || document.body.classList.contains("dark-mode");
-
-    setDarkMode(isDark);
-
-    if (isDark) {
-      document.body.classList.add("dark-mode");
-    } else {
-      document.body.classList.remove("dark-mode");
-    }
-  }, []);
 
   const toggleDarkMode = () => {
     const isDark = document.body.classList.toggle("dark-mode");
     localStorage.setItem("theme", isDark ? "dark" : "light");
-    setDarkMode(isDark);
   };
 
   const secretText =
