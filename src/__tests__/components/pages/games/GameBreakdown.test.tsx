@@ -8,7 +8,9 @@ vi.mock("../../../../api/gameQueries", () => ({
   useGetGameBySlugQuery: vi.fn(),
 }));
 
-const mockedUseGetGameBySlugQuery = vi.mocked(useGetGameBySlugQuery);
+const mockedUseGetGameBySlugQuery = vi.mocked(useGetGameBySlugQuery, {
+  partial: true,
+});
 
 describe("blog section component", () => {
   test("renders component succesfully", () => {
@@ -17,7 +19,7 @@ describe("blog section component", () => {
       isLoading: false,
       isError: false,
       error: null,
-    } as any);
+    });
 
     render(
       <GameBreakdown
@@ -49,7 +51,7 @@ describe("blog section component", () => {
       isLoading: true,
       isError: false,
       error: null,
-    } as any);
+    });
 
     render(
       <GameBreakdown
@@ -73,7 +75,7 @@ describe("blog section component", () => {
       isLoading: false,
       isError: true,
       error: new Error("Failed to fetch"),
-    } as any);
+    });
 
     render(
       <GameBreakdown

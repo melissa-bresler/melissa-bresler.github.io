@@ -13,7 +13,9 @@ vi.mock("react-fast-marquee", () => ({
   ),
 }));
 
-const mockedUseGetGamesQuery = vi.mocked(useGetGamesQuery);
+const mockedUseGetGamesQuery = vi.mocked(useGetGamesQuery, {
+  partial: true,
+});
 
 describe("home page", () => {
   test("renders page succesfully", () => {
@@ -22,7 +24,7 @@ describe("home page", () => {
       isLoading: false,
       isError: false,
       error: null,
-    } as any);
+    });
 
     render(<Home />);
 
@@ -38,7 +40,7 @@ describe("home page", () => {
       isLoading: true,
       isError: false,
       error: null,
-    } as any);
+    });
 
     render(<Home />);
 
@@ -51,7 +53,7 @@ describe("home page", () => {
       isLoading: false,
       isError: true,
       error: new Error("Failed to fetch"),
-    } as any);
+    });
 
     render(<Home />);
 
