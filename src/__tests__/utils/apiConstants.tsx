@@ -4,6 +4,7 @@ const testDate = new Date("2026-02-24T18:36:00");
 const testDate2 = new Date("1999-01-11T09:59:00");
 
 export const BlogEntryTestData1: BlogEntryData = {
+  id: "post-1",
   date: testDate,
   blogText: "This is some random test text used for testing.",
   image: "test-image-1",
@@ -12,6 +13,7 @@ export const BlogEntryTestData1: BlogEntryData = {
 };
 
 export const BlogEntryTestData2: BlogEntryData = {
+  id: "post-2",
   date: testDate2,
   blogText: "Here is some more random text for testing purposes.",
   image: "test-image-2",
