@@ -5,7 +5,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 // import Contact from "./pages/Contact";
 import AdventureExe from "./pages/games/AdventureExe";
-import MemoryMeltdown from "./pages/games/MemoryMeltdown";
+import MemoryMeltdown from "./pages/games/memoryMeltdown";
 import KaaxsDawn from "./pages/games/KaaxsDawn";
 import Biosynth from "./pages/games/Biosynth";
 
