@@ -1,22 +1,10 @@
-import { useEffect, useState } from "react";
+import { useContext } from "react";
+import { ThemeContext } from "../theme/ThemeProvider";
 
-export const useDarkMode = () => {
-  const [isDark, setIsDark] = useState(() =>
-    document.body.classList.contains("dark-mode"),
-  );
-
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setIsDark(document.body.classList.contains("dark-mode"));
-    });
-
-    observer.observe(document.body, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  return isDark;
-};
+export function useDarkMode() {
+  const theme = useContext(ThemeContext);
+  if (!theme) {
+    throw new Error("useDarkMode must be used within ThemeProvider");
+  }
+  return theme;
+}

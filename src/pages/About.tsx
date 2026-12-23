@@ -10,13 +10,8 @@ import InputDialog from "../components/InputDialog";
 
 const About: React.FC = () => {
   const isMobile = useIsMobile();
-  const darkMode = useDarkMode();
+  const { isDarkMode, toggleDarkMode } = useDarkMode();
   const [dialogOpen, setDialogOpen] = useState(false);
-
-  const toggleDarkMode = () => {
-    const isDark = document.body.classList.toggle("dark-mode");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-  };
 
   const secretText =
     "One of the things I've always liked about games is the easter eggs hidden inside them, so I thought I'd add a few of my own into this website as well.";
@@ -48,7 +43,7 @@ const About: React.FC = () => {
               </h1>
               {!isMobile && (
                 <img
-                  src={darkMode ? colouredGhosts : ghosts}
+                  src={isDarkMode ? colouredGhosts : ghosts}
                   alt="Arcade ghosts"
                   className="size-14 lg:size-16"
                 />

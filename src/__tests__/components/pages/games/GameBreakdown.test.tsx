@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { TestGameDTO1 } from "../../../utils/apiConstants";
+import { ThemeProvider } from "../../../../theme/ThemeProvider";
 import GameBreakdown from "../../../../components/pages/games/GameBreakdown";
 import { useGetGameBySlugQuery } from "../../../../api/gameQueries";
 import moment from "moment";
@@ -32,6 +33,7 @@ describe("game breakdown component", () => {
         name={"testGame"}
         setGameId={() => {}}
       />,
+      { wrapper: ThemeProvider },
     );
 
     expect(screen.getByText("Unity")).toBeInTheDocument();
@@ -66,6 +68,7 @@ describe("game breakdown component", () => {
         name={"testGame"}
         setGameId={() => {}}
       />,
+      { wrapper: ThemeProvider },
     );
 
     expect(screen.getByRole("progressbar")).toBeInTheDocument();
@@ -90,6 +93,7 @@ describe("game breakdown component", () => {
         name={"testGame"}
         setGameId={() => {}}
       />,
+      { wrapper: ThemeProvider },
     );
 
     expect(screen.getByText("Something went wrong!")).toBeInTheDocument();

@@ -32,7 +32,7 @@ const GameBreakdown: React.FC<{
   setGameId,
   images,
 }) => {
-  const isDarkMode = useDarkMode();
+  const { isDarkMode } = useDarkMode();
 
   const {
     data: gameData,

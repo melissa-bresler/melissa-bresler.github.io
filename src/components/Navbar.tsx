@@ -62,7 +62,7 @@ const Navbar: React.FC = () => {
     setGamesAnchorEl(null);
   };
 
-  const isDarkMode = useDarkMode();
+  const { isDarkMode } = useDarkMode();
   const textColour = isDarkMode ? "var(--black)" : "var(--white)";
 
   return (
