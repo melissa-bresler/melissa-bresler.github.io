@@ -8,15 +8,8 @@ import Spinner from "../components/Spinner";
 import BlogSection from "../components/pages/games/BlogSection";
 import GameBreakdown from "../components/pages/games/GameBreakdown";
 import type { GameConfig } from "../config/games";
-import { useIsMobile } from "../hooks/useIsMobile";
 
-function DevelopmentLog({
-  gameId,
-  isMobile,
-}: {
-  gameId: string;
-  isMobile: boolean;
-}) {
+function DevelopmentLog({ gameId }: { gameId: string }) {
   const {
     data: posts,
     isLoading,
@@ -25,11 +18,10 @@ function DevelopmentLog({
   if (isLoading) return <Spinner />;
   if (isError) return <p>Unable to load development logs.</p>;
   if (!posts?.length) return null;
-  return <BlogSection isMobile={isMobile} entries={posts} />;
+  return <BlogSection entries={posts} />;
 }
 
 export default function GamePage({ config }: { config: GameConfig }) {
-  const isMobile = useIsMobile();
   const {
     data: game,
     isLoading,
@@ -52,9 +44,7 @@ export default function GamePage({ config }: { config: GameConfig }) {
           <>
             <GameBreakdown gameData={game} config={config} />
             {ExtraContent && <ExtraContent game={game} />}
-            {showDevLog && (
-              <DevelopmentLog gameId={game.id} isMobile={isMobile} />
-            )}
+            {showDevLog && <DevelopmentLog gameId={game.id} />}
           </>
         )}
       </div>
