@@ -20,6 +20,7 @@ export function usePacmanAnimation({
   useEffect(() => {
     if (!pathRef.current || !pacmanRef.current) return;
 
+    let animationFrameId: number;
     let progress = 0;
     let lastTimestamp: number | null = null;
 
@@ -30,7 +31,7 @@ export function usePacmanAnimation({
 
     const animate = (timestamp: number) => {
       if (!pathRef.current || !pacmanRef.current) {
-        requestAnimationFrame(animate);
+        animationFrameId = requestAnimationFrame(animate);
         return;
       }
 
@@ -63,7 +64,10 @@ export function usePacmanAnimation({
       const angle = Math.atan2(dy, dx) * (180 / Math.PI);
 
       const screenPoint = toScreenPoint(path, point.x, point.y);
-      if (!screenPoint) return requestAnimationFrame(animate);
+      if (!screenPoint) {
+        animationFrameId = requestAnimationFrame(animate);
+        return;
+      }
 
       pacman.style.transform = `translate(${screenPoint.x - 24}px, ${
         screenPoint.y - 24
@@ -99,9 +103,13 @@ export function usePacmanAnimation({
         }),
       );
 
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
     };
 
-    requestAnimationFrame(animate);
+    animationFrameId = requestAnimationFrame(animate);
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
   }, [isMobile, pathRef, pacmanRef, setPellets]);
 }
