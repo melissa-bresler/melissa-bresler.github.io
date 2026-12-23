@@ -1,16 +1,12 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useDarkMode } from "../hooks/useDarkMode";
-import { Typography, Box } from "@mui/material";
+import { useIsMobile } from "../hooks/useIsMobile";
 import photo from "../assets/pages/about/about-me-photo.png";
 import machine from "../assets/pages/about/arcade-machine.png";
 import ghosts from "../assets/pages/about/ghosts.png";
 import colouredGhosts from "../assets/pages/about/ghosts-coloured.png";
-import styles from "../styles/About.module.css";
 import PacmanEasterEgg from "../components/PacmanEasterEgg/PacMan";
-import classNames from "clsx";
-// import VpnKeyIcon from "@mui/icons-material/VpnKey";
 import InputDialog from "../components/InputDialog";
-import { useIsMobile } from "../hooks/useIsMobile";
 
 const About: React.FC = () => {
   const isMobile = useIsMobile();
@@ -25,165 +21,75 @@ const About: React.FC = () => {
   const secretText =
     "One of the things I've always liked about games is the easter eggs hidden inside them, so I thought I'd add a few of my own into this website as well.";
 
-  const baseColor = darkMode ? "var(--black)" : "var(--lightestgrey)";
-  const diagonalColor = darkMode ? "var(--darkeryellow)" : "var(--lightpink)";
-  const angle = !isMobile ? "170deg" : "140deg";
-
-  const getText = () => {
-    if (isMobile) {
-      return (
-        <>
-          <p>
-            I’m a software developer based in the UK with a strong interest in
-            game development.
-          </p>
-          <p>
-            This site is where I share what I’ve worked on so far. It’s a mix of
-            finished games and works in progress, along with some notes on how
-            things are going.
-          </p>
-          <p>
-            It’s an ongoing process, but one I really enjoy and want to keep
-            building on. Thanks for taking a look.
-          </p>
-          <p>PS: There’s a hidden button on this page somewhere...</p>
-        </>
-      );
-    }
-    return (
-      <>
-        <p>
-          I’m a software developer based in the UK with a strong interest in
-          game development. Outside of my day job, I’ve been teaching myself how
-          to design and build games, starting with small side projects and
-          gradually picking up the skills involved along the way.
-        </p>
-        <p>
-          This site is where I share what I’ve worked on so far. It’s a mix of
-          finished games and works in progress, along with some notes on how
-          things are going. I enjoy experimenting with mechanics, exploring new
-          tools, and figuring out how to make something that’s fun to play.
-        </p>
-        <p>
-          It’s an ongoing process, but one I really enjoy and want to keep
-          building on. Thanks for taking a look.
-        </p>
-        <p>PS: There’s a hidden button on this page somewhere...</p>
-      </>
-    );
-  };
-
   return (
-    <div>
+    <>
       <InputDialog
         open={dialogOpen}
         setOpen={setDialogOpen}
         title="Can you guess the code?"
         content={secretText}
       />
-      <div
-        className={styles.aboutContainer}
-        style={{
-          background: `linear-gradient(
-      ${angle},
-      ${baseColor} 47%,
-      ${diagonalColor} 90%
-    )`,
-          transition: "background 0.3s ease",
-        }}
-      >
-        <Box
-          className={styles.box}
-          sx={{
-            maxWidth: !isMobile ? "80%" : "100%",
-            marginTop: !isMobile ? "2rem" : "",
-          }}
-        >
+      <main className="box-border grid min-h-[calc(100dvh-56px)] content-center bg-background-light bg-radial-[ellipse_95%_90%_at_bottom_right] from-arcade-pink/25 to-transparent px-6 pt-10 pb-24 text-text-primary min-[600px]:min-h-[calc(100dvh-64px)] min-[600px]:px-[7vw] min-[600px]:pt-16 min-[600px]:pb-40 dark:bg-background-dark dark:from-arcade-pink/20 dark:text-white">
+        <div className="relative mx-auto grid w-full max-w-[58rem] items-center min-[600px]:right-[min(6vw,6rem)] min-[600px]:grid-cols-[2fr_3fr] min-[600px]:gap-[8%]">
           {!isMobile && (
             <img
               src={machine}
-              alt="arcade machine"
-              className={classNames(styles.aboutImage, "invert-on-dark")}
+              alt="Arcade machine"
+              className="w-full max-w-72 justify-self-center dark:invert"
             />
           )}
-          <div
-            className={classNames({
-              [styles.aboutContent]: !isMobile,
-            })}
-          >
-            <div
-              className={classNames({
-                [styles.aboutTitle]: !isMobile,
-              })}
-            >
-              <Typography
-                variant="h4"
-                sx={{
-                  fontFamily: "Roboto",
-                  fontWeight: 700,
-                  textAlign: isMobile ? "center" : "left",
-                  marginBottom: "1rem",
-                }}
+          <section aria-labelledby="about-title">
+            <div className="mb-6 flex items-center justify-center min-[600px]:justify-between">
+              <h1
+                id="about-title"
+                className="m-0 text-4xl font-bold tracking-tight lg:text-5xl"
               >
                 About Me
-              </Typography>
+              </h1>
               {!isMobile && (
                 <img
                   src={darkMode ? colouredGhosts : ghosts}
-                  alt="red ghost"
-                  className={styles.ghosts}
+                  alt="Arcade ghosts"
+                  className="size-14 lg:size-16"
                 />
               )}
             </div>
-            <div
-              className={classNames({
-                [styles.aboutText]: !isMobile,
-              })}
-            >
-              {isMobile && (
-                <img
-                  src={photo}
-                  alt="portrait"
-                  className={styles.arcadeMachine}
-                />
-              )}
-              <Typography
-                variant="body1"
-                component="div"
-                sx={{ lineHeight: 1.8 }}
-                align="justify"
-              >
-                {getText()}
-                {/* TODO: Make iconbutton component */}
-                {/* TODO: Re-enable once dialog has been completed */}
-                {/* {darkMode && (
-           <Button
-             className="easter-egg-button"
-             style={{
-               color: "gold",
-               alignContent: "center",
-               margin: "auto",
-               display: "flex",
-               backgroundColor: "transparent",
-             }}
-             disableElevation
-             disableRipple
-             onClick={() => setDialogOpen(true)}
-           >
-             <VpnKeyIcon />
-           </Button>
-         )} */}
-              </Typography>
+            {isMobile && (
+              <img
+                src={photo}
+                alt="Portrait of Melissa Bresler"
+                className="mx-auto mb-6 block size-28 rounded-full object-cover"
+              />
+            )}
+            <div className="flex flex-col gap-6 text-base leading-relaxed [&>p]:m-0">
+              <p>
+                I’m a software developer based in the UK with a strong interest
+                in game development.
+                {!isMobile &&
+                  " Outside of my day job, I’ve been teaching myself how to design and build games, starting with small side projects and gradually picking up the skills involved along the way."}
+              </p>
+              <p>
+                This site is where I share what I’ve worked on so far. It’s a
+                mix of finished games and works in progress, along with some
+                notes on how things are going.
+                {!isMobile &&
+                  " I enjoy experimenting with mechanics, exploring new tools, and figuring out how to make something that’s fun to play."}
+              </p>
+              <p>
+                It’s an ongoing process, but one I really enjoy and want to keep
+                building on. Thanks for taking a look.
+              </p>
+              <p className="text-sm text-text-secondary dark:text-text-muted">
+                PS: There’s a hidden button on this page somewhere...
+              </p>
             </div>
-          </div>
-        </Box>
-      </div>
+          </section>
+        </div>
+      </main>
       {/* Used https://picsvg.com to get svg file from img */}
       {/* Used https://yqnn.github.io/svg-path-editor/ for the svg path edit */}
-      <div className={styles.pacman}>
-        <PacmanEasterEgg onPacmanClick={toggleDarkMode} isMobile={isMobile} />
-      </div>
-    </div>
+      <PacmanEasterEgg onPacmanClick={toggleDarkMode} isMobile={isMobile} />
+    </>
   );
 };
 
