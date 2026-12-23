@@ -1,0 +1,46 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@custom-variant dark (&:where(.dark-mode, .dark-mode *));
+
+@theme {
+  /* Brand colours */
+  --color-arcade-pink: #ff008c;
+  --color-arcade-yellow: #ffca3a;
+  --color-arcade-yellow-dark: #d1a630;
+
+  /* Backgrounds */
+  --color-background-light: #f3f1ee;
+  --color-background-dark: #141517;
+
+  /* Surfaces */
+  --color-surface-light: #ffffff;
+  --color-surface-dark: #252629;
+  --color-arcade-black: #101012;
+
+  /* Illustrations */
+  --color-artwork: #f4f1eb;
+
+  /* Text */
+  --color-text-primary: #222326;
+  --color-text-secondary: #68696d;
+  --color-text-muted: #a6a6aa;
+
+  /* Borders */
+  --color-border-light: #dedbd7;
+  --color-border-dark: #3a3b3e;
+
+  /* Typography */
+  --font-sans: "Roboto", Arial, sans-serif;
+  --font-arcade: "Courier New", monospace;
+
+  /* Layout */
+  --container-page: 75rem;
+  --container-dialog: 42rem;
+
+  /* Border radius */
+  --radius-card: 0.5rem;
+  --radius-machine: 1rem;
+}
