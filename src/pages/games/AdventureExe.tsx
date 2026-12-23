@@ -17,11 +17,11 @@ const AdventureExe: React.FC = () => {
   const name = "adventureExe";
   const [gameId, setGameId] = useState<string | undefined>();
 
-const {
-  data: posts,
-  isLoading,
-  isError,
-} = useGetBlogPostsByGameIdQuery(gameId);
+  const {
+    data: posts,
+    isLoading,
+    isError,
+  } = useGetBlogPostsByGameIdQuery(gameId);
 
   return (
     <>
