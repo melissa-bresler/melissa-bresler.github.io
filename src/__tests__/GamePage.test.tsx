@@ -60,7 +60,7 @@ test.each([
     }
     if (hasLogs) expect(logQuery).toHaveBeenCalledWith(TestGameDTO1.id);
     else expect(logQuery).not.toHaveBeenCalled();
-    expect(screen.queryByText("Blog Entries")).not.toBeInTheDocument();
+    expect(screen.queryByText("Development log")).not.toBeInTheDocument();
   },
 );
 
