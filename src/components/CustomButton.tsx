@@ -35,7 +35,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   ...buttonProps
 }) => {
   const buttonClasses = clsx(
-    "arcade-button inline-flex items-center justify-center gap-2",
+    "inline-flex items-center justify-center gap-2",
     "rounded-sm font-sans no-underline",
     "transition-colors duration-200",
     "focus-visible:outline-2 focus-visible:outline-arcade-pink",

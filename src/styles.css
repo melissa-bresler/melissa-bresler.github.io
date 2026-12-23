@@ -26,17 +26,3 @@ body.dark-mode .invert-on-dark {
   --lightestgrey: #f0f0f0;
   --white: #fff;
 }
-
-button:where(:not(.arcade-button)) {
-  pointer-events: auto;
-  padding: 0.5rem 2rem;
-  font-size: 1rem;
-  cursor: pointer;
-  background: var(--black);
-  border: none;
-  background-color: var(--yellow);
-  color: var(--black);
-  border-radius: 4px;
-  text-transform: none;
-  transition: background-color 0.2s ease;
-}
