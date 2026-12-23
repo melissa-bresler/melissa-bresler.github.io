@@ -33,6 +33,7 @@ const GameCarousel: React.FC<Props> = ({ games }) => {
   return (
     <>
       <Marquee
+        autoFill
         className="py-5"
         play={!isPaused}
         gradient={false}
