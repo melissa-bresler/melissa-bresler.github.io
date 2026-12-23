@@ -1,8 +1,11 @@
 import { Grid, Typography } from "@mui/material";
 import moment from "moment";
 import { Card } from "../../Card";
-import styles from "../../../styles/GameBreakdown.module.css";
-import classNames from "clsx";
+import StatusBadge from "../../StatusBadge";
+import Tag from "../../Tag";
+import csharp from "../../../assets/pages/games/c-sharp-logo.png";
+import unity from "../../../assets/pages/games/unity-logo.png";
+import swift from "../../../assets/pages/games/swift-logo.png";
 import ImageSwiper from "./ImageSwiper";
 import { useDarkMode } from "../../../hooks/useDarkMode";
 import { useGetGameBySlugQuery } from "../../../api/gameQueries";
@@ -10,15 +13,25 @@ import { useEffect } from "react";
 import Spinner from "../../Spinner";
 import ErrorPage from "../../ErrorPage";
 
+const technologyLogos = { "C#": csharp, Unity: unity, Swift: swift };
+
 const GameBreakdown: React.FC<{
   isMobile: boolean;
-  logos: { name: string; alt: string; invert: boolean }[];
+  technologies: (keyof typeof technologyLogos)[];
   GameComponent?: React.FC;
   gameArt: { src: string; alt: string };
   images?: string[];
   name: string;
   setGameId: React.Dispatch<React.SetStateAction<string | undefined>>;
-}> = ({ isMobile, logos, gameArt, GameComponent, name, setGameId, images }) => {
+}> = ({
+  isMobile,
+  technologies,
+  gameArt,
+  GameComponent,
+  name,
+  setGameId,
+  images,
+}) => {
   const isDarkMode = useDarkMode();
 
   const {
@@ -56,6 +69,9 @@ const GameBreakdown: React.FC<{
             paddingBottom: isMobile ? "1rem" : "",
           }}
         >
+          <div className="mb-2 self-center">
+            <StatusBadge status={gameData.status} />
+          </div>
           <Typography variant="h4" sx={{ textAlign: "center" }}>
             {gameData.title}
           </Typography>
@@ -82,47 +98,37 @@ const GameBreakdown: React.FC<{
               {gameData.longDescription}
             </Typography>
           </Card>
-          <Grid
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Grid sx={{ width: "50%" }}>
-              <Card>
-                <div className={styles.card}>
-                  <Typography variant="overline" fontSize={16}>
-                    {gameData.status}
-                  </Typography>
+          <div className="my-4 flex flex-wrap justify-center gap-6 border-t border-solid border-x-0 border-b-0 border-border-light pt-4 dark:border-border-dark">
+            {technologies.length > 0 && (
+              <div>
+                <div className="mb-2 text-xs font-medium uppercase text-text-secondary dark:text-text-muted">
+                  Built with
                 </div>
-              </Card>
-            </Grid>
-            <Grid sx={{ width: "50%" }}>
-              <Card>
-                <div style={{ display: "flex" }}>
-                  {logos.map((logo, index) => (
-                    <div key={index}>
+                <div className="flex flex-wrap gap-2">
+                  {technologies.map((technology) => (
+                    <Tag key={technology}>
                       <img
-                        src={logo.name}
-                        alt={logo.alt}
-                        className={classNames(
-                          styles.image,
-                          logo.invert && "invert-on-dark",
-                        )}
-                        style={{ margin: 5 }}
+                        src={technologyLogos[technology]}
+                        alt=""
+                        className={
+                          technology === "Unity"
+                            ? "size-4 object-contain dark:invert"
+                            : "size-4 object-contain"
+                        }
                       />
-                    </div>
+                      {technology}
+                    </Tag>
                   ))}
                 </div>
-              </Card>
-            </Grid>
-          </Grid>
-          <Card>
-            <Typography variant="h5" style={{ color: "light-grey" }}>
+              </div>
+            )}
+            <div>
+              <div className="mb-2 text-xs font-medium uppercase text-text-secondary dark:text-text-muted">
+                Project date
+              </div>
               {displayDate}
-            </Typography>
-          </Card>
+            </div>
+          </div>
         </Grid>
         <Grid
           sx={{

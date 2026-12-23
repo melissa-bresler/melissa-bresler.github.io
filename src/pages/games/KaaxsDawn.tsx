@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import { Container } from "@mui/material";
 import GameBreakdown from "../../components/pages/games/GameBreakdown";
-import csharplogo from "../../assets/pages/games/c-sharp-logo.png";
-import unitylogo from "../../assets/pages/games/unity-logo.png";
 import { BackToHomeButton } from "../../components/BackToHomeButton";
 import gameScreenshot from "../../assets/pages/games/KaaxsDawn/Slideshow/save-slots.png";
 import { loadImagesFromFolder } from "../../assets/loadImages";
@@ -29,10 +27,7 @@ const KaaxsDawn: React.FC = () => {
       <Container sx={{ marginTop: 4 }}>
         <GameBreakdown
           isMobile={isMobile}
-          logos={[
-            { name: csharplogo, alt: "C# Logo", invert: false },
-            { name: unitylogo, alt: "Unity Logo", invert: true },
-          ]}
+          technologies={["Unity", "C#"]}
           gameArt={{
             src: gameScreenshot,
             alt: "Kaax's Dawn",

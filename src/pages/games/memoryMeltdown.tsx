@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Container } from "@mui/material";
 import GameBreakdown from "../../components/pages/games/GameBreakdown";
-import swiflogo from "../../assets/pages/games/swift-logo.png";
 import { BackToHomeButton } from "../../components/BackToHomeButton";
 import gameScreenshot from "../../assets/pages/games/MemoryMeltdown/madness-1.png";
 import { loadImagesFromFolder } from "../../assets/loadImages";
@@ -20,7 +19,7 @@ const MemoryMeltdown: React.FC = () => {
       <Container sx={{ marginTop: 4 }}>
         <GameBreakdown
           isMobile={isMobile}
-          logos={[{ name: swiflogo, alt: "Swift Logo", invert: false }]}
+          technologies={["Swift"]}
           gameArt={{
             src: gameScreenshot,
             alt: "Memory Meltdown",
