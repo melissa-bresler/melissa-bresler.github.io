@@ -3,6 +3,8 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+@custom-variant dark (&:where(.dark-mode, .dark-mode *));
+
 @theme {
   /* Brand colours */
   --color-arcade-pink: #ff008c;
@@ -35,10 +37,10 @@
   --font-arcade: "Courier New", monospace;
 
   /* Layout */
---container-page: 75rem;
---container-dialog: 42rem;
+  --container-page: 75rem;
+  --container-dialog: 42rem;
 
-/* Border radius */
---radius-card: 0.5rem;
---radius-machine: 1rem;
+  /* Border radius */
+  --radius-card: 0.5rem;
+  --radius-machine: 1rem;
 }
