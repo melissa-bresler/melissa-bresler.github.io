@@ -1,0 +1,54 @@
+import type { ComponentType } from "react";
+import type { GameDTO } from "../types/Game";
+import { loadImagesFromFolder } from "../assets/loadImages";
+import memoryArt from "../assets/pages/games/MemoryMeltdown/madness-1.png";
+import kaaxArt from "../assets/pages/games/KaaxsDawn/Slideshow/save-slots.png";
+import biosynthArt from "../assets/pages/games/Biosynth/milanote.png";
+import ConstructionWarning from "../components/ConstructionWarning";
+
+type GameSlot = ComponentType<{ game: GameDTO }>;
+export type Technology = "Unity" | "C#" | "Swift";
+
+export interface GameConfig {
+  slug: string;
+  label: string;
+  technologies: readonly Technology[];
+  media: { artwork: string; images?: string[] } | { Preview: GameSlot };
+  showDevLog?: boolean;
+  ExtraContent?: GameSlot;
+}
+
+const unityStack = ["Unity", "C#"] as const;
+
+export const games: GameConfig[] = [
+  {
+    slug: "adventureExe",
+    label: "Adventure.exe",
+    technologies: unityStack,
+    media: { Preview: ConstructionWarning },
+    showDevLog: true,
+  },
+  {
+    slug: "memory-meltdown",
+    label: "Memory Meltdown",
+    technologies: ["Swift"],
+    media: { artwork: memoryArt, images: loadImagesFromFolder("mm") },
+  },
+  {
+    slug: "kaaxs-dawn",
+    label: "Kaax's Dawn",
+    technologies: unityStack,
+    media: { artwork: kaaxArt, images: loadImagesFromFolder("kd") },
+    showDevLog: true,
+  },
+  {
+    slug: "biosynth",
+    label: "Biosynth",
+    technologies: unityStack,
+    media: { artwork: biosynthArt },
+  },
+];
+
+export function getTechnologies(slug: string) {
+  return games.find((game) => game.slug === slug)?.technologies ?? [];
+}

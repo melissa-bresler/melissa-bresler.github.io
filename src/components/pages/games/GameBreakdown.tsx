@@ -8,53 +8,22 @@ import unity from "../../../assets/pages/games/unity-logo.png";
 import swift from "../../../assets/pages/games/swift-logo.png";
 import ImageSwiper from "./ImageSwiper";
 import { useDarkMode } from "../../../hooks/useDarkMode";
-import { useGetGameBySlugQuery } from "../../../api/gameQueries";
-import { useEffect } from "react";
-import Spinner from "../../Spinner";
-import ErrorPage from "../../ErrorPage";
+import type { GameConfig, Technology } from "../../../config/games";
+import type { GameDTO } from "../../../types/Game";
 
-const technologyLogos = { "C#": csharp, Unity: unity, Swift: swift };
+const technologyLogos: Record<Technology, string> = {
+  "C#": csharp,
+  Unity: unity,
+  Swift: swift,
+};
 
 const GameBreakdown: React.FC<{
   isMobile: boolean;
-  technologies: readonly (keyof typeof technologyLogos)[];
-  GameComponent?: React.FC;
-  gameArt: { src: string; alt: string };
-  images?: string[];
-  name: string;
-  setGameId: React.Dispatch<React.SetStateAction<string | undefined>>;
-}> = ({
-  isMobile,
-  technologies,
-  gameArt,
-  GameComponent,
-  name,
-  setGameId,
-  images,
-}) => {
+  gameData: GameDTO;
+  config: GameConfig;
+}> = ({ isMobile, gameData, config }) => {
   const { isDarkMode } = useDarkMode();
-
-  const {
-    data: gameData,
-    isLoading,
-    isError,
-    error,
-  } = useGetGameBySlugQuery(name);
-
-  useEffect(() => {
-    if (gameData) {
-      setGameId(gameData.id);
-    }
-  }, [gameData, setGameId]);
-
-  if (isLoading) {
-    return <Spinner />;
-  }
-
-  if (isError || !gameData) {
-    return <ErrorPage error={error} />;
-  }
-
+  const { technologies, media } = config;
   const displayDate = moment(gameData.createdAt).format("DD-MM-YYYY");
   const direction = isMobile ? "column" : "row";
 
@@ -138,14 +107,14 @@ const GameBreakdown: React.FC<{
             flexDirection: "column",
           }}
         >
-          {GameComponent ? (
-            <GameComponent />
-          ) : images && images.length > 0 ? (
-            <ImageSwiper images={images} isDarkMode={isDarkMode} />
+          {"Preview" in media ? (
+            <media.Preview game={gameData} />
+          ) : media.images?.length ? (
+            <ImageSwiper images={media.images} isDarkMode={isDarkMode} />
           ) : (
             <img
-              src={gameArt.src}
-              alt={gameArt.alt}
+              src={media.artwork}
+              alt={config.label}
               style={{ width: "90%", height: "auto", margin: 5 }}
             />
           )}

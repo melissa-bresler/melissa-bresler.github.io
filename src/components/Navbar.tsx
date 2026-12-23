@@ -1,3 +1,4 @@
+import { games } from "../config/games";
 import React from "react";
 import {
   AppBar,
@@ -24,12 +25,7 @@ const menuItems: MenuItemType[] = [
   },
   {
     label: "Games",
-    subMenu: [
-      { label: "Adventure.exe", path: "/adventureExe" },
-      { label: "Memory Meltdown", path: "/memory-meltdown" },
-      { label: "Kaax's Dawn", path: "/kaaxs-dawn" },
-      { label: "Biosynth", path: "/biosynth" },
-    ],
+    subMenu: games.map(({ label, slug }) => ({ label, path: `/${slug}` })),
   },
   {
     label: "About",
