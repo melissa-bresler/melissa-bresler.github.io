@@ -2,6 +2,7 @@ import { mockUseIsMobile } from "./utils/mockHooks";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import ghosts from "../assets/pages/about/ghosts.png";
 import colouredGhosts from "../assets/pages/about/ghosts-coloured.png";
+import { ThemeProvider } from "../theme/ThemeProvider";
 import About from "../pages/About";
 
 beforeEach(() => {
@@ -9,7 +10,6 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  document.body.classList.remove("dark-mode");
   vi.restoreAllMocks();
 });
 
@@ -26,7 +26,7 @@ vi.mock("../components/PacmanEasterEgg/usePacmanAnimation", () => ({
 
 describe("about page", () => {
   test("renders component on desktop", () => {
-    render(<About />);
+    render(<About />, { wrapper: ThemeProvider });
 
     expect(
       screen.getByRole("heading", { name: "About Me", level: 1 }),
@@ -38,7 +38,7 @@ describe("about page", () => {
 
   test("renders component on mobile", () => {
     mockUseIsMobile(true);
-    render(<About />);
+    render(<About />, { wrapper: ThemeProvider });
 
     expect(
       screen.getByRole("heading", { name: "About Me", level: 1 }),
@@ -52,8 +52,8 @@ describe("about page", () => {
   });
 
   test("keeps the original coloured ghosts in dark mode", () => {
-    document.body.classList.add("dark-mode");
-    render(<About />);
+    localStorage.setItem("theme", "dark");
+    render(<About />, { wrapper: ThemeProvider });
     expect(screen.getByAltText("Arcade ghosts")).toHaveAttribute(
       "src",
       colouredGhosts,
@@ -61,7 +61,7 @@ describe("about page", () => {
   });
 
   test("clicking Pac-Man swaps the ghosts and saves the theme in both directions", async () => {
-    render(<About />);
+    render(<About />, { wrapper: ThemeProvider });
     const toggle = screen.getByRole("button", { name: "Hidden Pac-Man" });
     const illustration = screen.getByAltText("Arcade ghosts");
     expect(illustration).toHaveAttribute("src", ghosts);
