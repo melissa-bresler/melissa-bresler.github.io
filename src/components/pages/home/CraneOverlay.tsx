@@ -94,6 +94,14 @@ const CraneOverlay: React.FC = () => {
     };
   }, []);
 
+  const buttonStyles = `
+  min-h-11 min-w-11
+  px-3! py-2!
+  sm:px-5! md:px-8!
+  whitespace-nowrap select-none
+  disabled:opacity-50 disabled:cursor-not-allowed
+`;
+
   return (
     <div className={styles.craneContainer}>
       <div
@@ -110,10 +118,13 @@ const CraneOverlay: React.FC = () => {
         />
       </div>
 
-      <div className={styles.controls}>
+      <div
+        className="flex items-center justify-center
+  gap-2 py-6 sm:gap-3 sm:py-8 md:gap-4"
+      >
         <button
           disabled={isAnimating}
-          className="touch-none select-none disabled:opacity-50 disabled:cursor-not-allowed"
+          className={`${buttonStyles} touch-none`}
           onPointerDown={(event) => {
             if (!event.isPrimary || event.button !== 0) return;
             event.currentTarget.setPointerCapture(event.pointerId);
@@ -126,13 +137,13 @@ const CraneOverlay: React.FC = () => {
         <button
           onClick={handleDrop}
           disabled={isAnimating}
-          className="disabled:opacity-50 disabled:cursor-not-allowed"
+          className={buttonStyles}
         >
           Drop
         </button>
         <button
           disabled={isAnimating}
-          className="touch-none select-none disabled:opacity-50 disabled:cursor-not-allowed"
+          className={`${buttonStyles} touch-none`}
           onPointerDown={(event) => {
             if (!event.isPrimary || event.button !== 0) return;
             event.currentTarget.setPointerCapture(event.pointerId);
@@ -145,7 +156,7 @@ const CraneOverlay: React.FC = () => {
         <button
           onClick={handleReset}
           disabled={isAnimating}
-          className="disabled:opacity-50 disabled:cursor-not-allowed"
+          className={buttonStyles}
         >
           Reset
         </button>
