@@ -3,6 +3,7 @@ import moment from "moment";
 import { Card } from "../../Card";
 import styles from "../../../styles/BlogEntry.module.css";
 import { BlogEntryData } from "../../../types/BlogPost";
+import { useState } from "react";
 
 const BlogEntry: React.FC<{
   isMobile: boolean;
@@ -64,12 +65,13 @@ const BlogEntry: React.FC<{
 };
 
 export default BlogEntry;
-
 const GridImage: React.FC<{
   isMobile: boolean;
   image: string;
   imageAlt: string;
 }> = ({ isMobile, image, imageAlt }) => {
+  const [failedImage, setFailedImage] = useState<string | null>(null);
+
   return (
     <Grid
       sx={{
@@ -77,7 +79,24 @@ const GridImage: React.FC<{
         paddingY: isMobile ? "1rem" : "",
       }}
     >
-      <img src={`/${image}`} alt={imageAlt} className={styles.image} />
+      {!image?.trim() || failedImage === image ? (
+        <div
+          className="flex flex-col items-center justify-center
+            rounded-card border border-dashed border-border-light
+            p-6 text-center text-text-secondary
+            dark:border-border-dark dark:text-text-muted"
+        >
+          <span className="font-bold">Image unavailable</span>
+          <span className="mt-2 text-sm">{imageAlt}</span>
+        </div>
+      ) : (
+        <img
+          src={`/${image}`}
+          alt={imageAlt}
+          onError={() => setFailedImage(image)}
+          className="h-auto w-full"
+        />
+      )}
     </Grid>
   );
 };
