@@ -39,14 +39,15 @@ afterEach(() => {
 });
 
 test.each([
-  ["adventureExe", true, "Under construction!"],
-  ["memory-meltdown", false, "Slideshow"],
-  ["kaaxs-dawn", true, "Slideshow"],
-  ["biosynth", false, "Biosynth"],
+  ["adventureExe", true, "Under construction!", "Development preview"],
+  ["memory-meltdown", false, "Slideshow", "Game screenshots"],
+  ["kaaxs-dawn", true, "Slideshow", "Game screenshots"],
+  ["biosynth", false, TestGameDTO1.title, "Concept artwork"],
 ] as const)(
   "preserves the /%s route, preview and log settings",
-  (slug, hasLogs, preview) => {
+  (slug, hasLogs, preview, caption) => {
     visit(slug);
+    expect(screen.getByRole("figure")).toHaveTextContent(caption);
     expect(gameQuery).toHaveBeenCalledWith(slug);
     expect(screen.getByRole("link", { name: /All games/ })).toHaveAttribute(
       "href",
