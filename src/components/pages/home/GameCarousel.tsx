@@ -1,56 +1,33 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import Marquee from "react-fast-marquee";
-import { Box } from "@mui/material";
 import GamePreviewCard from "./GamePreviewCard";
 import GamePreviewDialog from "./GamePreviewDialog";
-import { Game } from "../../../types/Game";
+import { GameDTO } from "../../../types/Game";
 
 interface Props {
-  games: Game[];
+  games: GameDTO[];
 }
 
 // TODO: Still needs crane functionality to be added  so that crane can select a game
 const GameCarousel: React.FC<Props> = ({ games }) => {
-  // Card click tracking
-  const [manualSelectionIndex, setManualSelectionIndex] = useState<
-    number | null
-  >(null);
+  const [selectedGame, setSelectedGame] = useState<GameDTO | null>(null);
+  const [isHovering, setIsHovering] = useState(false);
+  const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false);
+  const isPaused = !!selectedGame || isHovering || hasKeyboardFocus;
 
-  const [isHovering, setIsHovering] = useState<boolean>(false);
-
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  const selectedGameIndex = manualSelectionIndex; // TODO: Will also check crane index once that has been made functional
-  const selectedGame =
-    selectedGameIndex !== null ? games[selectedGameIndex] : null;
-
-  // Pause carousel when dialog is open or mouse is over a card
-  const isPaused = selectedGameIndex !== null || isHovering === true;
-
-  const carouselItems = games.map((game, index) => (
-    <Box
-      component="div"
-      ref={(el: HTMLDivElement | null) => {
-        cardRefs.current[index] = el;
-      }}
-      onClick={() => setManualSelectionIndex(index)}
+  const carouselItems = games.map((game) => (
+    <div
+      key={game.id}
+      className="px-2"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
-      sx={{
-        cursor: "pointer",
-        marginRight: 3,
-        minWidth: 280,
-        flexShrink: 0,
-        userSelect: "none",
-        transition: "transform 0.3s ease",
-        "&:hover": {
-          transform: "scale(1.10)",
-          zIndex: 1,
-        },
-      }}
+      onFocus={(event) =>
+        setHasKeyboardFocus(event.target.matches(":focus-visible"))
+      }
+      onBlur={() => setHasKeyboardFocus(false)}
     >
-      <GamePreviewCard {...game} />
-    </Box>
+      <GamePreviewCard {...game} onExplore={() => setSelectedGame(game)} />
+    </div>
   ));
 
   return (
@@ -66,8 +43,8 @@ const GameCarousel: React.FC<Props> = ({ games }) => {
       </Marquee>
 
       <GamePreviewDialog
-        open={selectedGameIndex !== null}
-        handleClose={() => setManualSelectionIndex(null)}
+        open={selectedGame !== null}
+        handleClose={() => setSelectedGame(null)}
         game={selectedGame}
       />
     </>
