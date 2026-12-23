@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Container } from "@mui/material";
 import GameBreakdown from "../../components/pages/games/GameBreakdown";
 import csharplogo from "../../assets/pages/games/c-sharp-logo.png";
@@ -9,7 +9,6 @@ import { BackToHomeButton } from "../../components/BackToHomeButton";
 import BlogSection from "../../components/pages/games/BlogSection";
 import { useGetBlogPostsByGameIdQuery } from "../../api/gameQueries";
 import Spinner from "../../components/Spinner";
-import { BlogEntryData, BlogPostDTO } from "../../types/BlogPost";
 import ConstructionWarning from "../../components/ConstructionWarning";
 import { useIsMobile } from "../../hooks/useIsMobile";
 
@@ -17,27 +16,12 @@ const AdventureExe: React.FC = () => {
   const isMobile = useIsMobile();
   const name = "adventureExe";
   const [gameId, setGameId] = useState<string | undefined>();
-  const [blogPostsData, setBlogPostsData] = useState<
-    BlogPostDTO[] | undefined
-  >();
 
-  const getBlogPostsQuery = useGetBlogPostsByGameIdQuery(gameId);
-
-  useEffect(() => {
-    if (getBlogPostsQuery.data) {
-      setBlogPostsData(getBlogPostsQuery.data);
-    }
-  }, [getBlogPostsQuery.data]);
-
-  const posts: BlogEntryData[] = blogPostsData
-    ? blogPostsData.map((post) => ({
-        date: post.date,
-        blogText: post.blogText,
-        image: post.image,
-        imageAlt: post.imageAlt,
-        keyChanges: post.keyChanges,
-      }))
-    : [];
+  const {
+    data: posts,
+    isLoading,
+    isError,
+  } = useGetBlogPostsByGameIdQuery(gameId);
 
   return (
     <>
@@ -58,11 +42,13 @@ const AdventureExe: React.FC = () => {
           setGameId={setGameId}
           name={name}
         />
-        {blogPostsData ? (
+        {isLoading && <Spinner />}
+
+        {isError && <p>Unable to load development logs.</p>}
+
+        {posts && posts.length > 0 && (
           <BlogSection isMobile={isMobile} entries={posts} />
-        ) : gameId ? (
-          <Spinner />
-        ) : null}
+        )}
       </Container>
     </>
   );

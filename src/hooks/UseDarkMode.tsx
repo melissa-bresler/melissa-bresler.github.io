@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 export const useDarkMode = () => {
   const [isDark, setIsDark] = useState(() =>
-    document.body.classList.contains("dark-mode")
+    document.body.classList.contains("dark-mode"),
   );
 
   useEffect(() => {

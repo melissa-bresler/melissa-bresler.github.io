@@ -50,28 +50,8 @@ const PacmanEasterEgg: React.FC<Props> = ({ onPacmanClick, isMobile }) => {
               alt="Pellet"
               className={classNames("invert-on-dark", styles.pellet)}
               style={{
-                width: 12,
-                height: 12,
-                transform: (() => {
-                  if (!pathRef.current) return "";
-
-                  const svgPoint =
-                    pathRef.current.ownerSVGElement?.createSVGPoint();
-
-                  const screenCTM = pathRef.current.getScreenCTM();
-
-                  if (!svgPoint || !screenCTM) return "";
-
-                  svgPoint.x = pellet.position.x;
-                  svgPoint.y = pellet.position.y;
-
-                  const screenPoint = svgPoint.matrixTransform(screenCTM);
-
-                  return `translate(${screenPoint.x - 6}px, ${
-                    screenPoint.y - 6
-                  }px)`; // center the image
-                })(),
-                transition: "opacity 0.3s ease",
+                left: `${((pellet.position.x - 300) / 950) * 100}%`,
+                top: `${((pellet.position.y + 650) / 450) * 100}%`,
               }}
             />
           ),

@@ -1,14 +1,3 @@
-declare const require: {
-  context: (
-    directory: string,
-    useSubdirectories: boolean,
-    regExp: RegExp
-  ) => {
-    keys: () => string[];
-    (id: string): string;
-  };
-};
-
 export const loadImagesFromFolder = (folderName: string): string[] => {
   const folderGlobs: Record<string, Record<string, { default: string }>> = {
     mm: import.meta.glob("./pages/games/MemoryMeltdown/*.{png,jpg,jpeg,svg}", {
@@ -18,7 +7,7 @@ export const loadImagesFromFolder = (folderName: string): string[] => {
       "./pages/games/KaaxsDawn/Slideshow/*.{png,jpg,jpeg,svg}",
       {
         eager: true,
-      }
+      },
     ),
   };
 
