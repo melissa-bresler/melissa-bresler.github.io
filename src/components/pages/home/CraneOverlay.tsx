@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "../../../styles/CraneOverlay.module.css";
+import CustomButton from "../../CustomButton";
 
 const CraneOverlay: React.FC = () => {
   const [xPosition, setXPosition] = useState(0);
@@ -95,11 +96,10 @@ const CraneOverlay: React.FC = () => {
   }, []);
 
   const buttonStyles = `
+  pointer-events-auto
   min-h-11 min-w-11
-  px-3! py-2!
-  sm:px-5! md:px-8!
+  px-3! sm:px-5! md:px-8!
   whitespace-nowrap select-none
-  disabled:opacity-50 disabled:cursor-not-allowed
 `;
 
   return (
@@ -122,7 +122,7 @@ const CraneOverlay: React.FC = () => {
         className="flex items-center justify-center
   gap-2 py-6 sm:gap-3 sm:py-8 md:gap-4"
       >
-        <button
+        <CustomButton
           disabled={isAnimating}
           className={`${buttonStyles} touch-none`}
           onPointerDown={(event) => {
@@ -133,15 +133,15 @@ const CraneOverlay: React.FC = () => {
           onLostPointerCapture={stopMoving}
         >
           ←
-        </button>
-        <button
+        </CustomButton>
+        <CustomButton
           onClick={handleDrop}
           disabled={isAnimating}
           className={buttonStyles}
         >
           Drop
-        </button>
-        <button
+        </CustomButton>
+        <CustomButton
           disabled={isAnimating}
           className={`${buttonStyles} touch-none`}
           onPointerDown={(event) => {
@@ -152,14 +152,15 @@ const CraneOverlay: React.FC = () => {
           onLostPointerCapture={stopMoving}
         >
           →
-        </button>
-        <button
+        </CustomButton>
+        <CustomButton
+          variant="secondary"
           onClick={handleReset}
           disabled={isAnimating}
           className={buttonStyles}
         >
           Reset
-        </button>
+        </CustomButton>
       </div>
     </div>
   );

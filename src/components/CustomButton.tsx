@@ -1,29 +1,69 @@
 import React from "react";
-import { Button } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
-import "../styles.css";
+import { Link } from "react-router-dom";
+import clsx from "clsx";
 
-interface CustomButtonProps {
-  to?: string;
+const variants = {
+  primary:
+    "bg-arcade-yellow text-black hover:bg-arcade-yellow-dark font-medium",
+  secondary:
+    "bg-transparent border border-solid border-gray-500 text-inherit hover:border-arcade-yellow font-medium",
+  ghost: "bg-transparent text-arcade-yellow hover:underline font-medium",
+  back: "bg-transparent text-text-secondary dark:text-text-muted font-normal hover:text-arcade-pink dark:hover:text-arcade-pink",
+};
+
+const sizes = {
+  sm: "px-3 py-1 text-sm",
+  md: "px-6 py-2 text-base",
+  lg: "px-8 py-3 text-lg",
+};
+
+interface CustomButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
-  style?: React.CSSProperties;
+  variant?: keyof typeof variants;
+  size?: keyof typeof sizes;
+  to?: string;
 }
 
-const CustomButton: React.FC<CustomButtonProps> = ({ to, children, style }) => {
-  const isLink = Boolean(to);
+const CustomButton: React.FC<CustomButtonProps> = ({
+  children,
+  variant = "primary",
+  size = "md",
+  to,
+  disabled = false,
+  className,
+  style,
+  ...buttonProps
+}) => {
+  const buttonClasses = clsx(
+    "inline-flex items-center justify-center gap-2",
+    "rounded-sm font-sans no-underline",
+    "transition-colors duration-200",
+    "focus-visible:outline-2 focus-visible:outline-arcade-pink",
+    variant !== "secondary" && "border-none",
+    variants[variant],
+    sizes[size],
+    disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+    className,
+  );
+
+  if (to && !disabled) {
+    return (
+      <Link to={to} className={buttonClasses} style={style}>
+        {children}
+      </Link>
+    );
+  }
 
   return (
-    <Button
-      className="custom-button"
+    <button
+      type="button"
+      {...buttonProps}
+      className={buttonClasses}
+      disabled={disabled}
       style={style}
-      component={isLink ? RouterLink : "button"}
-      to={to}
-      variant="text"
-      disableElevation
-      disableRipple
     >
       {children}
-    </Button>
+    </button>
   );
 };
 
