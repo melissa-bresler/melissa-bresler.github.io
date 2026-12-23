@@ -1,4 +1,3 @@
-import { Container } from "@mui/material";
 import {
   useGetBlogPostsByGameIdQuery,
   useGetGameBySlugQuery,
@@ -40,28 +39,25 @@ export default function GamePage({ config }: { config: GameConfig }) {
   const { ExtraContent, showDevLog } = config;
 
   return (
-    <>
-      <BackToHomeButton />
-      <Container sx={{ marginTop: 4 }}>
+    <main className="min-h-[calc(100dvh-4rem)] bg-background-light text-text-primary dark:bg-background-dark dark:text-white">
+      <div className="mx-auto box-border max-w-page px-5 pt-4 pb-14 sm:px-8 lg:px-12 lg:pt-6">
+        <div className="mb-5 lg:mb-7">
+          <BackToHomeButton />
+        </div>
         {isLoading ? (
           <Spinner />
         ) : isError || !game ? (
           <ErrorPage error={error} />
         ) : (
           <>
-            <GameBreakdown
-              gameData={game}
-              config={config}
-              isMobile={isMobile}
-            />
+            <GameBreakdown gameData={game} config={config} />
             {ExtraContent && <ExtraContent game={game} />}
             {showDevLog && (
               <DevelopmentLog gameId={game.id} isMobile={isMobile} />
             )}
           </>
         )}
-        {!showDevLog && <div style={{ margin: 50 }} />}
-      </Container>
-    </>
+      </div>
+    </main>
   );
 }
