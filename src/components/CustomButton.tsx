@@ -17,15 +17,11 @@ const sizes = {
   lg: "px-8 py-3 text-lg",
 };
 
-interface CustomButtonProps {
+interface CustomButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
   variant?: keyof typeof variants;
   size?: keyof typeof sizes;
   to?: string;
-  disabled?: boolean;
-  onClick?: React.MouseEventHandler<HTMLButtonElement>;
-  className?: string;
-  style?: React.CSSProperties;
 }
 
 const CustomButton: React.FC<CustomButtonProps> = ({
@@ -34,9 +30,9 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   size = "md",
   to,
   disabled = false,
-  onClick,
   className,
   style,
+  ...buttonProps
 }) => {
   const buttonClasses = clsx(
     "arcade-button inline-flex items-center justify-center gap-2",
@@ -61,9 +57,9 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   return (
     <button
       type="button"
+      {...buttonProps}
       className={buttonClasses}
       disabled={disabled}
-      onClick={onClick}
       style={style}
     >
       {children}
