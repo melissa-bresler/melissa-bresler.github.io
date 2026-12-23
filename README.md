@@ -4,10 +4,34 @@ A personal website to catalogue and showcase all the games I've developed or am 
 
 ## 🛠 Tech Stack
 
-- ⚛️ React (with TypeScript)
-- 📦 npm
-- 💅 CSS Modules
-- ⚡️ Vite
+### Frontend
+
+- React & TypeScript
+- Vite
+- Tailwind CSS & CSS Modules
+- Material UI
+- TanStack Query
+- Axios
+
+### Backend
+
+- ASP.NET Core Web API (.NET 10)
+- Entity Framework Core
+- PostgreSQL
+- Swagger
+- Docker
+
+### Hosting & Deployment
+
+- GitHub Pages — Frontend hosting
+- Render — Backend hosting
+- Supabase — PostgreSQL database hosting
+
+### Testing
+
+- Vitest
+- React Testing Library
+- NUnit
 
 ## 📋 Current Status
 
@@ -19,6 +43,10 @@ A personal website to catalogue and showcase all the games I've developed or am 
 
 ## 🚧 Future Plans
 
-- Improve styling, animations, and mobile responsiveness
-- Complete carousel functionality on the home page
-- Add test coverage
+- Refine the arcade-inspired UI
+- Improve mobile responsiveness
+- Complete interactive claw machine functionality
+- Introduce reusable game page templates
+- Redesign development logs
+- Expand frontend and backend test coverage
+- Implement CI/CD pipelines
