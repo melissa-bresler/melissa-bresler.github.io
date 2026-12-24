@@ -26,15 +26,8 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-AppDomain.CurrentDomain.UnhandledException += (s, e) =>
-{
-    Console.WriteLine($"Unhandled exception: {e.ExceptionObject}");
-};
-TaskScheduler.UnobservedTaskException += (s, e) =>
-{
-    Console.WriteLine($"Unobserved task exception: {e.Exception}");
-    e.SetObserved();
-};
+AppDomain.CurrentDomain.UnhandledException += ExceptionHandlers.LogUnhandledException;
+TaskScheduler.UnobservedTaskException += ExceptionHandlers.LogUnobservedTaskException;
 
 // Middleware
 app.UseSwagger();
@@ -50,3 +43,17 @@ app.MapControllers();
 
 Console.WriteLine("Starting app...");
 app.Run();
+
+internal static class ExceptionHandlers
+{
+    internal static void LogUnhandledException(object sender, UnhandledExceptionEventArgs args)
+    {
+        Console.WriteLine($"Unhandled exception: {args.ExceptionObject}");
+    }
+
+    internal static void LogUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs args)
+    {
+        Console.WriteLine($"Unobserved task exception: {args.Exception}");
+        args.SetObserved();
+    }
+}
