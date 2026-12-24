@@ -6,14 +6,15 @@ import { GameDTO } from "../../../types/Game";
 
 interface Props {
   games: GameDTO[];
+  paused: boolean;
 }
 
 // TODO: Still needs crane functionality to be added  so that crane can select a game
-const GameCarousel: React.FC<Props> = ({ games }) => {
+const GameCarousel: React.FC<Props> = ({ games, paused }) => {
   const [selectedGame, setSelectedGame] = useState<GameDTO | null>(null);
   const [isHovering, setIsHovering] = useState(false);
   const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false);
-  const isPaused = !!selectedGame || isHovering || hasKeyboardFocus;
+  const isPaused = paused || !!selectedGame || isHovering || hasKeyboardFocus;
 
   const carouselItems = games.map((game) => (
     <div
@@ -34,7 +35,7 @@ const GameCarousel: React.FC<Props> = ({ games }) => {
     <>
       <Marquee
         autoFill
-        className="py-5"
+        className="pb-5 pt-1"
         play={!isPaused}
         gradient={false}
         speed={30}

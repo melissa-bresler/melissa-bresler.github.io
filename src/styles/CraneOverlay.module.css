@@ -1,13 +1,15 @@
-.craneContainer {
-  width: 100%;
+.track {
+  position: relative;
+  height: 9rem;
+  margin-inline: 0.5rem;
   pointer-events: none;
 }
 
 .craneWrapper {
   position: absolute;
-  top: -11px;
+  top: 0;
+  transform: translateX(-50%);
   z-index: 10;
-  will-change: transform;
 }
 
 .crane {
@@ -15,8 +17,21 @@
   height: 150px; /* 1024px */
   background-size: 400px 150px;
   background-repeat: no-repeat;
-  pointer-events: auto;
+  /* Used https://www.piskelapp.com/ to edit sprite */
+  background-image: url("/assets/claw-sprite.png");
   transition: transform 0.3s ease;
+}
+
+@media (max-height: 820px), (max-width: 640px) {
+  .track {
+    height: 6.5rem;
+  }
+
+  .craneWrapper {
+    top: 0.5rem;
+    transform-origin: top center;
+    transform: translateX(-50%) scale(0.68);
+  }
 }
 
 .drop {
