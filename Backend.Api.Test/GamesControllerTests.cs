@@ -29,6 +29,14 @@ public class GamesControllerTests
     }
 
     [Test]
+    public async Task GetAll_EmptyDatabase_ReturnsEmptyCollection()
+    {
+        var games = await _controller.GetAll();
+
+        Assert.That(games, Is.Empty);
+    }
+
+    [Test]
     public async Task TestGetAll_Success()
     {
         // Setup
