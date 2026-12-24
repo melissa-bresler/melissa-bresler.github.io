@@ -1,5 +1,8 @@
 export const loadImagesFromFolder = (folderName: string): string[] => {
   const folderGlobs: Record<string, Record<string, { default: string }>> = {
+    pm: import.meta.glob("./pages/games/PartyMissions/*.{png,jpg,jpeg,svg}", {
+      eager: true,
+    }),
     mm: import.meta.glob("./pages/games/MemoryMeltdown/*.{png,jpg,jpeg,svg}", {
       eager: true,
     }),

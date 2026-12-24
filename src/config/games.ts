@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { GameDTO } from "../types/Game";
 import { loadImagesFromFolder } from "../assets/loadImages";
 import memoryArt from "../assets/pages/games/MemoryMeltdown/madness-1.png";
+import partyArt from "../assets/pages/games/PartyMissions/home-screen.png";
 import kaaxArt from "../assets/pages/games/KaaxsDawn/Slideshow/save-slots.png";
 import biosynthArt from "../assets/pages/games/Biosynth/milanote.png";
 import ConstructionWarning from "../components/ConstructionWarning";
@@ -55,6 +56,17 @@ export const games: GameConfig[] = [
     label: "Biosynth",
     technologies: unityStack,
     media: { artwork: biosynthArt },
+  },
+  {
+    slug: "party-missions",
+    label: "Party Missions",
+    technologies: ["Swift"],
+    media: {
+      artwork: partyArt,
+      portrait: true,
+      images: loadImagesFromFolder("pm"),
+    },
+    showDevLog: true,
   },
 ];
 
