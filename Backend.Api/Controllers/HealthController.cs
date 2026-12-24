@@ -25,14 +25,18 @@ public class HealthController : ControllerBase
     [HttpHead("db")]
     public async Task<IActionResult> DbHealth()
     {
+        bool connected;
         try
         {
-            await _db.Database.CanConnectAsync();
-            return Ok(new { status = "ok", database = "connected" });
+            connected = await _db.Database.CanConnectAsync();
         }
         catch
         {
-            return StatusCode(503, new { status = "fail", database = "unreachable" });
+            connected = false;
         }
+
+        return connected
+            ? Ok(new { status = "ok", database = "connected" })
+            : StatusCode(503, new { status = "fail", database = "unreachable" });
     }
 }
