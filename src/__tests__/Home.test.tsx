@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import type Marquee from "react-fast-marquee";
 import { useGetGamesQuery } from "../api/gameQueries";
 import { TestGameDTOs } from "./utils/apiConstants";
@@ -25,7 +25,7 @@ const mockedUseGetGamesQuery = vi.mocked(useGetGamesQuery, {
 });
 
 describe("home page", () => {
-  test("renders page succesfully", () => {
+  test("renders the machine and featured project legend", () => {
     mockedUseGetGamesQuery.mockReturnValue({
       data: TestGameDTOs,
       isLoading: false,
@@ -35,6 +35,12 @@ describe("home page", () => {
 
     render(<Home />);
 
+    expect(
+      screen.getByRole("heading", { name: "Select your game" }),
+    ).toBeVisible();
+    expect(
+      screen.getByText(/Featured project/, { selector: "p" }),
+    ).toBeVisible();
     TestGameDTOs.forEach((game) => {
       expect(screen.getByText(game.title)).toBeInTheDocument();
       expect(screen.getByText(game.description)).toBeInTheDocument();
@@ -53,6 +59,38 @@ describe("home page", () => {
     expect(carousel).toHaveAttribute("data-playing", "false");
     fireEvent.mouseLeave(card);
     expect(carousel).toHaveAttribute("data-playing", "true");
+  });
+
+  test("keeps a manual pause through card hover until resumed", () => {
+    mockedUseGetGamesQuery.mockReturnValue({ data: TestGameDTOs });
+    render(<Home />);
+    const carousel = screen.getByTestId("carousel");
+    const card = screen.getByText(TestGameDTOs[0].title);
+    fireEvent.click(screen.getByRole("button", { name: "Pause carousel" }));
+    fireEvent.mouseEnter(card);
+    fireEvent.mouseLeave(card);
+    expect(carousel).toHaveAttribute("data-playing", "false");
+    fireEvent.click(screen.getByRole("button", { name: "Resume carousel" }));
+    expect(carousel).toHaveAttribute("data-playing", "true");
+  });
+
+  test("locks movement while the claw drops and leaves playback available", () => {
+    vi.useFakeTimers();
+    try {
+      mockedUseGetGamesQuery.mockReturnValue({ data: TestGameDTOs });
+      render(<Home />);
+      fireEvent.keyDown(document.body, { key: " " });
+      const move = screen.getByRole("button", { name: "Move claw right" });
+      expect(move).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Reset" })).toBeDisabled();
+      expect(
+        screen.getByRole("button", { name: "Pause carousel" }),
+      ).toBeEnabled();
+      act(() => vi.advanceTimersByTime(2000));
+      expect(move).toBeEnabled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   test("renders spinner when query is loading", () => {

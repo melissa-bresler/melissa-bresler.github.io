@@ -21,7 +21,7 @@ export default function GamePreviewCard({
     .join(" · ");
 
   return (
-    <article className="relative box-border flex w-[min(85vw,clamp(17rem,calc(25vw_-_1rem),22rem))] flex-col rounded-lg border-2 border-solid border-transparent bg-surface-dark p-3 font-sans text-white transition-colors select-none hover:border-arcade-yellow has-focus-visible:border-arcade-yellow">
+    <article className="relative box-border flex w-[min(82vw,clamp(17rem,calc(25cqw_-_1rem),22rem))] flex-col rounded-lg border-2 border-solid border-transparent bg-surface-dark p-3 font-sans text-white transition-colors select-none hover:border-arcade-yellow has-focus-visible:border-arcade-yellow">
       <div className="flex aspect-[12/7] items-center justify-center rounded bg-artwork">
         {logo && (
           <img

@@ -16,6 +16,8 @@
   --color-background-dark: #141517;
 
   /* Surfaces */
+  --color-machine-light: #e9e6e1;
+  --color-machine-dark: #1b1c1e;
   --color-surface-light: #ffffff;
   --color-surface-dark: #252629;
   --color-arcade-black: #101012;
